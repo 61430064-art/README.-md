@@ -1,0 +1,16 @@
+graph LR
+    subgraph "3-to-8 Decoder"
+    A[Input A] --> D
+    B[Input B] --> D
+    C[Input C] --> D
+    D{Decoder Logic} --> D0,D1,D2,D3,D4,D5,D6,D7
+    end
+
+    subgraph "SR Latch (NAND Gates)"
+    S[Set] --> NAND1
+    R[Reset] --> NAND2
+    NAND1 --> Q
+    NAND2 --> Qb[Not Q]
+    Q --> NAND2
+    Qb --> NAND1
+    end
